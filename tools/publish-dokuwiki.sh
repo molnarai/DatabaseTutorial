@@ -20,14 +20,14 @@
 #   DOKUWIKI_CONVERTER   default ~/bin/dokuwiki-converter
 #   DOKUWIKI_REPO        default ~/AnalyticsResearchCluster/dokuwiki-arc-content
 #   DOKUWIKI_NAMESPACE   default tutorials:databases
-#   NOTEBOOK_URL         default https://github.com/molnarai/DataBaseTutorial/blob/main/notebooks
+#   NOTEBOOK_URL         default https://github.com/molnarai/DatabaseTutorial/blob/main/notebooks
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 converter="${DOKUWIKI_CONVERTER:-$HOME/bin/dokuwiki-converter}"
 wiki_repo="${DOKUWIKI_REPO:-$HOME/AnalyticsResearchCluster/dokuwiki-arc-content}"
 namespace="${DOKUWIKI_NAMESPACE:-tutorials:databases}"
-notebook_url="${NOTEBOOK_URL:-https://github.com/molnarai/DataBaseTutorial/blob/main/notebooks}"
+notebook_url="${NOTEBOOK_URL:-https://github.com/molnarai/DatabaseTutorial/blob/main/notebooks}"
 out="$wiki_repo/pages/${namespace//://}"
 media="$wiki_repo/media/${namespace//://}"
 
@@ -104,7 +104,7 @@ if $commit; then
     echo "publish-dokuwiki: no changes in $rel"
   else
     source_rev="$(git -C "$root" rev-parse --short "${ref:-HEAD}")"
-    git commit --quiet -m "Update Declarative Query Languages ($namespace) from molnarai/DataBaseTutorial@$source_rev" -- "$rel" "$mrel"
+    git commit --quiet -m "Update Declarative Query Languages ($namespace) from molnarai/DatabaseTutorial@$source_rev" -- "$rel" "$mrel"
     git push --quiet origin HEAD
     echo "publish-dokuwiki: committed and pushed $rel"
   fi

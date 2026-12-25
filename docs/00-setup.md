@@ -12,11 +12,11 @@ query.
 ## 0.1 Start the servers
 
 You need [Docker](https://docs.docker.com/get-docker/) and a copy of the
-[repository](https://github.com/molnarai/DataBaseTutorial).
+[repository](https://github.com/molnarai/DatabaseTutorial).
 
 ```bash
-git clone https://github.com/molnarai/DataBaseTutorial.git
-cd DataBaseTutorial
+git clone https://github.com/molnarai/DatabaseTutorial.git
+cd DatabaseTutorial
 docker compose up -d --wait        # the first start builds two images
 tools/load-data.sh                 # load the small data set
 ```
