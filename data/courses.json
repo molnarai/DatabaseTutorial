@@ -1,0 +1,38 @@
+[
+ {
+  "id": "CS101",
+  "title": "Introduction to Programming",
+  "credits": 4,
+  "tags": [
+   "python",
+   "beginner"
+  ]
+ },
+ {
+  "id": "CS201",
+  "title": "Data Structures",
+  "credits": 4,
+  "tags": [
+   "algorithms"
+  ]
+ },
+ {
+  "id": "CS301",
+  "title": "Databases",
+  "credits": 3,
+  "tags": [
+   "sql",
+   "sparql",
+   "cypher"
+  ]
+ },
+ {
+  "id": "CS340",
+  "title": "Machine Learning",
+  "credits": 3,
+  "tags": [
+   "python",
+   "statistics"
+  ]
+ }
+]

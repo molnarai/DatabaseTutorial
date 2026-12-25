@@ -1,0 +1,11 @@
+@prefix uni: <http://example.org/uni#> .
+@prefix job: <http://example.org/jobs#> .
+
+job:data-engineer    a job:Occupation ; job:label "Data engineer" ;
+    job:medianSalary 118000 ; job:usesCourse uni:CS201 , uni:CS301 .
+job:data-scientist   a job:Occupation ; job:label "Data scientist" ;
+    job:medianSalary 124000 ; job:usesCourse uni:CS340 , uni:STAT200 , uni:STAT310 .
+job:ontologist       a job:Occupation ; job:label "Knowledge engineer" ;
+    job:medianSalary 111000 ; job:usesCourse uni:CS450 , uni:CS301 .
+job:statistician     a job:Occupation ; job:label "Statistician" ;
+    job:medianSalary 104000 ; job:usesCourse uni:STAT200 , uni:STAT310 , uni:MATH210 .

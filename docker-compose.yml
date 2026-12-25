@@ -1,0 +1,51 @@
+# The three database servers of the tutorial.
+#
+#   docker compose up -d --wait              all three
+#   docker compose up -d --wait postgres     only the server for your language
+#   docker compose down -v                   stop and delete the data
+#
+# The password is a throw-away value for local use. All ports are bound to localhost.
+# If a port is taken, override it, e.g.  PG_PORT=5433 docker compose up -d
+name: query-languages
+
+services:
+  postgres:
+    build: docker/postgres
+    command: postgres -c shared_preload_libraries=pg_stat_statements
+    environment:
+      POSTGRES_USER: tutor
+      POSTGRES_PASSWORD: tutorial-pw
+      POSTGRES_DB: tutorial
+    ports: ["127.0.0.1:${PG_PORT:-5432}:5432"]
+    volumes: ["./data:/data:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U tutor -d tutorial"]
+      interval: 3s
+      retries: 30
+
+  fuseki:
+    build: docker/fuseki
+    ports: ["127.0.0.1:${FUSEKI_PORT:-3030}:3030"]
+    volumes: ["./data:/data:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:3030/$$/ping"]
+      interval: 3s
+      retries: 30
+
+  neo4j:
+    image: neo4j:2026.11.0-community
+    environment:
+      NEO4J_AUTH: neo4j/tutorial-pw
+      NEO4J_PLUGINS: '["apoc", "graph-data-science"]'
+      NEO4J_apoc_import_file_enabled: "true"
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1500m
+      NEO4J_server_memory_pagecache_size: 256m
+    ports:
+      - "127.0.0.1:${NEO4J_HTTP_PORT:-7474}:7474"
+      - "127.0.0.1:${NEO4J_BOLT_PORT:-7687}:7687"
+    volumes: ["./data:/import:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p tutorial-pw 'RETURN 1' || exit 1"]
+      interval: 5s
+      retries: 40

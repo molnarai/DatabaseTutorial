@@ -1,0 +1,64 @@
+# Fuseki configuration for the tutorial. Every dataset offers the same endpoints:
+#   /NAME/sparql  query      /NAME/update  update      /NAME/data  Graph Store Protocol
+PREFIX :        <#>
+PREFIX fuseki:  <http://jena.apache.org/fuseki#>
+PREFIX ja:      <http://jena.hpl.hp.com/2005/11/Assembler#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX tdb2:    <http://jena.apache.org/2016/tdb#>
+PREFIX text:    <http://jena.apache.org/text#>
+PREFIX uni:     <http://example.org/uni#>
+
+[] a fuseki:Server .
+
+# --- /uni: the small running example, stored on disk with TDB2
+:uni a fuseki:Service ; fuseki:name "uni" ;
+  fuseki:endpoint [ fuseki:operation fuseki:query  ; fuseki:name "sparql" ] ,
+                  [ fuseki:operation fuseki:update ; fuseki:name "update" ] ,
+                  [ fuseki:operation fuseki:gsp-rw ; fuseki:name "data" ] ,
+                  [ fuseki:operation fuseki:shacl  ; fuseki:name "shacl" ] ;
+  fuseki:dataset [ a tdb2:DatasetTDB2 ; tdb2:location "/fuseki/uni" ] .
+
+# --- /big: the generated data set
+:big a fuseki:Service ; fuseki:name "big" ;
+  fuseki:endpoint [ fuseki:operation fuseki:query  ; fuseki:name "sparql" ] ,
+                  [ fuseki:operation fuseki:update ; fuseki:name "update" ] ,
+                  [ fuseki:operation fuseki:gsp-rw ; fuseki:name "data" ] ;
+  fuseki:dataset [ a tdb2:DatasetTDB2 ; tdb2:location "/fuseki/big" ] .
+
+# --- /careers: a second "organisation" for federated queries, in memory
+:careers a fuseki:Service ; fuseki:name "careers" ;
+  fuseki:endpoint [ fuseki:operation fuseki:query  ; fuseki:name "sparql" ] ,
+                  [ fuseki:operation fuseki:update ; fuseki:name "update" ] ,
+                  [ fuseki:operation fuseki:gsp-rw ; fuseki:name "data" ] ;
+  fuseki:dataset [ a ja:MemoryDataset ] .
+
+# --- /text: TDB2 plus a Lucene full-text index on uni:title and uni:name
+:text a fuseki:Service ; fuseki:name "text" ;
+  fuseki:endpoint [ fuseki:operation fuseki:query  ; fuseki:name "sparql" ] ,
+                  [ fuseki:operation fuseki:update ; fuseki:name "update" ] ,
+                  [ fuseki:operation fuseki:gsp-rw ; fuseki:name "data" ] ;
+  fuseki:dataset :text_dataset .
+
+:text_dataset a text:TextDataset ;
+  text:dataset [ a tdb2:DatasetTDB2 ; tdb2:location "/fuseki/text" ] ;
+  text:index   [ a text:TextIndexLucene ;
+                 text:directory "mem" ;
+                 text:entityMap :text_fields ] .
+
+:text_fields a text:EntityMap ;
+  text:entityField  "uri" ;
+  text:defaultField "title" ;
+  text:uidField     "uid" ;          # lets the index follow deletes and replaced graphs
+  text:map ( [ text:field "title" ; text:predicate uni:title ]
+             [ text:field "name"  ; text:predicate uni:name ] ) .
+
+# --- /inf: an in-memory graph with RDFS inference
+:inf a fuseki:Service ; fuseki:name "inf" ;
+  fuseki:endpoint [ fuseki:operation fuseki:query  ; fuseki:name "sparql" ] ,
+                  [ fuseki:operation fuseki:update ; fuseki:name "update" ] ,
+                  [ fuseki:operation fuseki:gsp-rw ; fuseki:name "data" ] ;
+  fuseki:dataset [ a ja:RDFDataset ;
+    ja:defaultGraph [ a ja:InfModel ;
+      ja:baseModel [ a ja:MemoryModel ] ;
+      ja:reasoner  [ ja:reasonerURL <http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner> ] ] ] .

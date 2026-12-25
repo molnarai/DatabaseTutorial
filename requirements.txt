@@ -1,0 +1,10 @@
+# Python packages for the notebooks and for tools/*.py
+jupyterlab>=4.3,<5
+ipykernel>=6.29
+nbclient>=0.10
+nbformat>=5.10
+pandas>=2.2,<3
+matplotlib>=3.9
+requests>=2.32
+psycopg[binary]==3.3.11
+neo4j==6.4.1
