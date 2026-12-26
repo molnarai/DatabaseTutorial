@@ -291,11 +291,11 @@ CREATE EXTENSION IF NOT EXISTS postgis SCHEMA public;
 CREATE TABLE building (name text, at geography(Point, 4326));
 INSERT INTO building VALUES
     ('Library', ST_Point(-84.3863, 33.7530, 4326)), ('Lab', ST_Point(-84.3900, 33.7557, 4326));
-SELECT round(ST_Distance(a.at, b.at)) AS metres
+SELECT round(ST_Distance(a.at, b.at)) AS meters
 FROM building a, building b WHERE a.name = 'Library' AND b.name = 'Lab';
 ```
 ```output
-metres
+meters
 ------
    455
 ```

@@ -1,5 +1,5 @@
 /* Language switch. The Markdown stays plain; these conventions decide what belongs to a language:
- *   heading with a coloured square       the whole section   (🟦 SQL, 🟩 SPARQL, 🟧 Cypher)
+ *   heading with a colored square       the whole section   (🟦 SQL, 🟩 SPARQL, 🟧 Cypher)
  *   heading with ⚖️                       comparison section, needs two or more languages
  *   paragraph, list item, table row that starts with squares
  *   table column whose header starts with SQL, SPARQL or Cypher

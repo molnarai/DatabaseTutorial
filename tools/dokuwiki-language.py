@@ -6,7 +6,7 @@
 
 LANG is all, sql, sparql or cypher. "before" keeps what belongs to LANG, with the
 rules of tools/hugo/static/languages.js:
-    heading with a coloured square     the section up to the next heading of that level
+    heading with a colored square     the section up to the next heading of that level
     heading with the scales sign       comparison; left out when one language is chosen
     paragraph, list item, table row that starts with squares
     table column headed SQL, SPARQL or Cypher

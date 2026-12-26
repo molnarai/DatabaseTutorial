@@ -33,8 +33,9 @@
     {{ if not .IsHome }}
     <div class="pager">
       {{ $pages := site.RegularPages.ByWeight }}
-      {{ with $pages.Prev . }}<a href="{{ .RelPermalink }}">Previous: {{ .Title }}</a>{{ else }}<span></span>{{ end }}
-      {{ with $pages.Next . }}<a href="{{ .RelPermalink }}">Next: {{ .Title }}</a>{{ end }}
+      {{/* Hugo counts from the end of the list: .Next is the chapter before, .Prev the one after */}}
+      {{ with $pages.Next . }}<a href="{{ .RelPermalink }}">Previous: {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+      {{ with $pages.Prev . }}<a href="{{ .RelPermalink }}">Next: {{ .Title }}</a>{{ end }}
     </div>
     {{ end }}
   </main>

@@ -25,4 +25,4 @@ relativeURLs = true
     inline = [['$', '$']]
 
 [markup.highlight]
-  noClasses = false   # colours: static/chroma.css
+  noClasses = false   # colors: static/chroma.css

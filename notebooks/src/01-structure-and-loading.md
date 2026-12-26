@@ -238,7 +238,7 @@ CREATE (c:Course {id: 'CS301', title: 'Databases', credits: 3})
 CREATE (i)-[:TEACHES]->(c);
 ```
 
-Run the cell above twice and you have two Kavyas. Guard the key before you
+Run the cell above twice and you have two instructors named Kavya Rao. Guard the key before you
 load more:
 
 ```cypher

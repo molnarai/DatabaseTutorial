@@ -321,7 +321,7 @@ Aggregate
 | Type | Use |
 |------|-----|
 | GIN | Many values per row: `jsonb`, arrays, full text |
-| GiST | Shapes, ranges, nearest neighbours |
+| GiST | Shapes, ranges, nearest neighbors |
 | BRIN | Very large tables stored in the order of the column, such as logs |
 | Hash | Equality only |
 

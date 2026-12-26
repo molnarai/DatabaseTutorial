@@ -53,7 +53,7 @@ comparison, and an advanced section for each language.
 
 ## Conventions
 
-- Coloured squares mark content for one language: 🟦 SQL, 🟩 SPARQL,
+- Colored squares mark content for one language: 🟦 SQL, 🟩 SPARQL,
   🟧 Cypher. The sign ⚖️ marks a comparison.
 - The result below a query is the real output of the servers in this
   repository. Long results are cut after twelve rows.

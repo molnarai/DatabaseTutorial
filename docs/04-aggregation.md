@@ -454,7 +454,7 @@ ECON | ECON420   | 343
 ### Frames: running totals and moving averages
 
 With `ORDER BY`, a window also has a *frame*: the rows around the current one
-that count. `lag` and `lead` read a neighbouring row:
+that count. `lag` and `lead` read a neighboring row:
 
 ```sql
 SELECT term, n,

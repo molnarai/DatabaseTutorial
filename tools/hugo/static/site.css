@@ -7,7 +7,8 @@
           --link: #8bbcf0; --sql: #7fb2ea; --sparql: #74c997; --cypher: #eda35f; --on: #14181d; }
 }
 * { box-sizing: border-box; }
-html { scroll-padding-top: 4.5rem; }
+/* without text-size-adjust, phones enlarge long lines of code and leave short ones small */
+html { scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; font: 16px/1.62 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
 [hidden] { display: none !important; }
 a { color: var(--link); }
@@ -42,8 +43,9 @@ h2 { margin-top: 2.6rem; padding-bottom: .3rem; border-bottom: 1px solid var(--l
 h3 { margin-top: 1.8rem; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; }
 :not(pre) > code { background: var(--panel); padding: .1em .3em; border-radius: .25rem; }
-pre { margin: 0; padding: .7rem .9rem; overflow-x: auto; background: var(--panel) !important; font-size: .87rem; line-height: 1.48; }
-pre code { font-size: .92em; }
+pre { margin: 0; padding: .7rem .9rem; overflow-x: auto; background: var(--panel) !important; }
+/* one size for queries, results and shell commands */
+pre, pre code, pre code * { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.5; }
 main > pre, main > .highlight { margin: 1rem 0; }
 main > pre, main > .highlight pre { border-radius: .4rem; }
 
@@ -56,7 +58,7 @@ main > pre, main > .highlight pre { border-radius: .4rem; }
 .example button { font: inherit; font-weight: 500; color: var(--muted); background: none; border: 0; cursor: pointer; padding: .1rem .4rem; border-radius: .25rem; }
 .example button:hover { color: var(--fg); background: var(--panel); }
 .example .result { border-top: 1px dashed var(--line); }
-.example .result pre { background: var(--bg) !important; font-size: .82rem; max-height: 24rem; }
+.example .result pre { background: var(--bg) !important; max-height: 24rem; }
 .example .result::before { content: "Result"; display: block; padding: .3rem .9rem 0; font-size: .76rem; color: var(--muted); }
 
 .table-wrap { overflow-x: auto; margin: 1rem 0; }

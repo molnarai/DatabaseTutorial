@@ -26,7 +26,7 @@ PREFIX uni:     <http://example.org/uni#>
                   [ fuseki:operation fuseki:gsp-rw ; fuseki:name "data" ] ;
   fuseki:dataset [ a tdb2:DatasetTDB2 ; tdb2:location "/fuseki/big" ] .
 
-# --- /careers: a second "organisation" for federated queries, in memory
+# --- /careers: a second "organization" for federated queries, in memory
 :careers a fuseki:Service ; fuseki:name "careers" ;
   fuseki:endpoint [ fuseki:operation fuseki:query  ; fuseki:name "sparql" ] ,
                   [ fuseki:operation fuseki:update ; fuseki:name "update" ] ,
