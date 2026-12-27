@@ -1,4 +1,4 @@
-# Minimal, theme-free Hugo site that renders ../../docs unchanged.
+# Minimal Hugo site in the molnar.ai house style that renders ../../docs unchanged.
 # Build with tools/build-hugo.sh
 baseURL = "/"
 title = "Declarative Query Languages"
@@ -25,4 +25,4 @@ relativeURLs = true
     inline = [['$', '$']]
 
 [markup.highlight]
-  noClasses = false   # colors: static/chroma.css
+  noClasses = false   # colors: static/km.css
