@@ -72,6 +72,17 @@ tools/build-hugo.sh serve                        # preview on http://localhost:1
 Do not edit the notebooks themselves; edit `notebooks/src/`. The tests replace
 the data in the three servers.
 
+## Look of the website
+
+Layouts and styles come from the shared theme
+[molnar-hugo-theme](https://github.com/molnarai/molnar-hugo-theme); `tools/hugo` holds only
+the settings and the language switch. `tools/hugo/go.mod` pins the theme's version. The first build
+downloads it, which needs [Go](https://go.dev). To take the newest version:
+
+```bash
+cd tools/hugo && hugo mod get -u github.com/molnarai/molnar-hugo-theme && hugo mod tidy
+```
+
 ## Publishing
 
 Pushing `main` to GitHub builds the site with GitHub Actions. The pre-push hook

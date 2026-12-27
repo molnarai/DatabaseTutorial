@@ -1,4 +1,4 @@
-/* Colours of the categories of this tutorial; everything else is in km.css. */
+/* Colours of the categories of this tutorial; everything else is in the shared theme. */
 [data-theme="dark"] { --sql: #7fb2ea; --sparql: #74c997; --cypher: #eda35f; --on: #14181d; }
 [data-theme="light"] { --sql: #2563a8; --sparql: #1f7a4a; --cypher: #a8500f; --on: #ffffff; }
 @media print { :root, [data-theme="dark"] { --sql: #2563a8; --sparql: #1f7a4a; --cypher: #a8500f; --on: #ffffff; } }
