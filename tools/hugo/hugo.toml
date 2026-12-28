@@ -14,9 +14,15 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
   # `notebooks/name.ipynb` in the text becomes a link; docs/ and the wiki stay as they are
   notebooks_url = "https://github.com/molnarai/DatabaseTutorial/blob/main/notebooks"
 
-# Besides index.html, publish index.json: the text that the chat widget searches.
+# How the tutorial appears on https://www.molnar.ai/learn/. Its picture: tools/hugo/assets/imgs/tiles/query-languages.png (3:2)
+[params.catalog]
+  id = "query-languages"
+  summary = "SQL, SPARQL and Cypher side by side on one small data set."
+  topics = ["sql", "sparql", "cypher"]
+
+# Besides index.html, publish index.json (the text that the chat widget searches) and catalog.json (for the Learn page).
 [outputs]
-  home = ["html", "json"]
+  home = ["html", "json", "catalog"]
 
 [markup.goldmark.renderer]
   unsafe = false
